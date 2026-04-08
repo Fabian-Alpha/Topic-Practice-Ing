@@ -1,0 +1,950 @@
+<html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="rf1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Practice - English Grammar Learning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Anime-style container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: sparkle 20s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 120px;
+            min-height: 100vh;
+        }
+
+        section {
+            display: none;
+            padding: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            border-radius: 30px 30px 0 0;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .option {
+            display: block;
+            padding: 1.2rem 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #f8f9ff, #e8ecff);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            transform: translateX(10px);
+            border-color: #4ecdc4;
+        }
+
+        .option.correct {
+            background: linear-gradient(45deg, #56ab2f, #a8e6cf);
+            border-color: #56ab2f;
+            color: white;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border-color: #ff6b6b;
+            color: white;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 1.2rem 2rem;
+            border: 2px solid #e0e6ed;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .input-answer:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .feedback {
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.success {
+            background: linear-gradient(45deg, #56ab2f, #a8e6cf);
+            color: white;
+        }
+
+        .feedback.error {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .quiz-controls {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 87, 108, 0.4);
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .nav-tab {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-card {
+                padding: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">📚 Topic Practice</div>
+            <ul class="nav-tabs">
+                <li><button class="nav-tab active" data-tab="home">🏠 Home</button></li>
+                <li><button class="nav-tab" data-tab="verb-to-be">Verb To Be</button></li>
+                <li><button class="nav-tab" data-tab="pronouns">Pronouns</button></li>
+                <li><button class="nav-tab" data-tab="articles">Articles</button></li>
+                <li><button class="nav-tab" data-tab="adjectives">Adjectives</button></li>
+                <li><button class="nav-tab" data-tab="demonstratives">Demonstratives</button></li>
+                <li><button class="nav-tab" data-tab="nouns">Nouns</button></li>
+                <li><button class="nav-tab" data-tab="comparatives">Comparatives</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Master English Grammar!</h1>
+                    <p>Practice essential grammar topics with interactive lessons and quizzes. Learn at your own pace with our anime-inspired interface and engaging content designed for all levels.</p>
+                    <a href="#verb-to-be" class="cta-button">Start Learning Now!</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verb To Be Section -->
+        <section id="verb-to-be">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">🌟 Verb To Be</h2>
+                    <p>The verb "to be" is one of the most important verbs in English. It describes states, existence, identity, and characteristics.</p>
+                    <h3>Present Simple Forms:</h3>
+                    <ul>
+                        <li><strong>I</strong> <em>am</em> happy</li>
+                        <li><strong>You/We/They</strong> <em>are</em> students</li>
+                        <li><strong>He/She/It</strong> <em>is</em> tall</li>
+                    </ul>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>I <strong>am</strong> a teacher.</li>
+                        <li>They <strong>are</strong> at home.</li>
+                        <li>The cat <strong>is</strong> sleeping.</li>
+                        <li>We <strong>are</strong> friends.</li>
+                        <li>She <strong>is</strong> beautiful.</li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="verb-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextQuestion('verb')">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showScore('verb')" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="verb-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subject Pronouns Section -->
+        <section id="pronouns">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">👥 Subject Pronouns</h2>
+                    <p>Subject pronouns replace nouns as the subject of a sentence. They make sentences shorter and avoid repetition.</p>
+                    <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                        <tr><td><strong>Singular</strong></td><td><strong>Plural</strong></td></tr>
+                        <tr><td>I, you, he, she, it</td><td>we, you, they</td></tr>
+                    </table>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li><strong>John</strong> is here → <strong>He</strong> is here.</li>
+                        <li><strong>Mary and I</strong> are friends → <strong>We</strong> are friends.</li>
+                        <li><strong>The dog</strong> is barking → <strong>It</strong> is barking.</li>
+                        <li><strong>You</strong> are late.</li>
+                        <li><strong>They</strong> love music.</li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="pronoun-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextQuestion('pronoun')">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showScore('pronoun')" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="pronoun-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles Section -->
+        <section id="articles">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">📝 Articles (A / An / The)</h2>
+                    <p>Articles are small words that go before nouns. "A" and "an" are indefinite articles (first mention). "The" is definite (specific).</p>
+                    <ul>
+                                                <li><strong>A</strong> + consonant sound (a cat, a university)</li>
+                        <li><strong>An</strong> + vowel sound (an apple, an hour)</li>
+                        <li><strong>The</strong> + specific noun (the sun, the book on the table)</li>
+                    </ul>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>I saw <strong>a</strong> dog.</li>
+                        <li>She ate <strong>an</strong> orange.</li>
+                        <li><strong>The</strong> teacher is here.</li>
+                        <li>He has <strong>a</strong> car.</li>
+                        <li><strong>The</strong> sky is blue.</li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="article-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextQuestion('article')">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showScore('article')" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="article-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adjectives Section -->
+        <section id="adjectives">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">🎨 Adjectives & Their Order</h2>
+                    <p>Adjectives describe nouns. When multiple adjectives are used, they follow this order: Opinion → Size → Age → Shape → Color → Origin → Material → Purpose</p>
+                    <h3>Order Example:</h3>
+                    <p>A <strong>beautiful (opinion) small (size) old (age) round (shape) red (color) Italian (origin) wooden (material) table (purpose)</strong></p>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>A <strong>big red ball</strong></li>
+                        <li>Three <strong>beautiful French dresses</strong></li>
+                        <li>An <strong>old wooden chair</strong></li>
+                        <li>A <strong>small black cat</strong></li>
+                        <li>Some <strong>delicious chocolate cakes</strong></li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="adjective-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextQuestion('adjective')">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showScore('adjective')" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="adjective-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demonstratives Section -->
+        <section id="demonstratives">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">👆 Demonstratives</h2>
+                    <p>Demonstratives point to specific things: this/these (near), that/those (far).</p>
+                    <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                        <tr><td><strong>Singular</strong></td><td><strong>Plural</strong></td></tr>
+                        <tr><td>This (near), That (far)</td><td>These (near), Those (far)</td></tr>
+                    </table>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li><strong>This</strong> book is mine.</li>
+                        <li><strong>These</strong> apples are fresh.</li>
+                        <li><strong>That</strong> car is fast.</li>
+                        <li><strong>Those</strong> students are smart.</li>
+                        <li>Give me <strong>this</strong> pen.</li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="demonstrative-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextQuestion('demonstrative')">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showScore('demonstrative')" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="demonstrative-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nouns Section -->
+        <section id="nouns">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">📦 Countable & Uncountable Nouns</h2>
+                    <p><strong>Countable</strong> nouns can be counted (book/books). <strong>Uncountable</strong> nouns cannot be counted individually (water, information).</p>
+                    <ul>
+                        <li><strong>Countable:</strong> apple → apples, car → cars</li>
+                        <li><strong>Uncountable:</strong> water, rice, advice, furniture</li>
+                    </ul>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>I have <strong>two cats</strong>.</li>
+                        <li>She drinks <strong>milk</strong> every day.</li>
+                        <li>We need <strong>some sugar</strong>.</li>
+                        <li>There are <strong>three chairs</strong> in the room.</li>
+                        <li>He gave me <strong>good advice</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="noun-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextQuestion('noun')">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showScore('noun')" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="noun-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparatives & Superlatives Section -->
+        <section id="comparatives">
+            <div class="container">
+                <div class="content-card animate-on-scroll">
+                    <h2 class="section-title">⚡ Comparatives & Superlatives</h2>
+                    <p>Compare things! <strong>Comparative</strong> (2 things), <strong>Superlative</strong> (3+ things).</p>
+                    <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                        <tr><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr>
+                        <tr><td>tall</td><td>taller</td><td>tallest</td></tr>
+                        <tr><td>big</td><td>bigger</td><td>biggest</td></tr>
+                        <tr><td>good</td><td>better</td><td>best</td></tr>
+                    </table>
+                    <h3>Examples:</h3>
+                    <ul>
+                        <li>This book is <strong>bigger</strong> than that one.</li>
+                        <li>She is the <strong>tallest</strong> girl in class.</li>
+                        <li>My car is <strong>better</strong> than yours.</li>
+                        <li>It's the <strong>most beautiful</strong> day ever.</li>
+                        <li>He runs <strong>faster</strong> than me.</li>
+                    </ul>
+                </div>
+
+                <div class="quiz-container">
+                    <div id="comparative-quiz"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-primary" onclick="nextComparativeQuestion()">Check Answer</button>
+                        <button class="btn btn-secondary" onclick="nextComparativeQuestion(true)" style="display:none;">Next Question</button>
+                        <button class="btn btn-secondary" onclick="showComparativeScore()" style="display:none;">Show Score</button>
+                    </div>
+                    <div id="comparative-score" class="score" style="display:none;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Topic Practice. Light will fall prey to shadow 🌟 All rights reserved by Fabian</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                
+                // Update active tab
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Switch sections
+                document.querySelectorAll('section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(target).classList.add('active');
+                
+                // Reset quizzes
+                if (target !== 'home') {
+                    resetQuiz(target.replace('-', ''));
+                }
+            });
+        });
+
+        // Quiz Data
+        const quizzes = {
+            verb: [
+                { question: "I _____ a student.", options: ["am", "is", "are"], correct: 0 },
+                { question: "They _____ happy.", options: ["am", "is", "are"], correct: 2 },
+                { question: "She _____ tired.", options: ["am", "is", "are"], correct: 1 },
+                { question: "We _____ friends.", options: ["am", "is", "are"], correct: 2 },
+                { question: "The dog _____ big.", options: ["am", "is", "are"], correct: 1 },
+                { question: "You _____ late.", options: ["am", "is", "are"], correct: 2 },
+                { question: "It _____ cold today.", options: ["am", "is", "are"], correct: 1 }
+            ],
+            pronoun: [
+                { question: "_____ am a teacher.", options: ["He", "She", "I", "They"], correct: 2 },
+                { question: "_____ are my friends.", options: ["He", "We", "I", "It"], correct: 1 },
+                { question: "_____ is sleeping.", options: ["They", "The cat", "We", "You"], correct: 1 },
+                { question: "_____ love music.", options: ["She", "I", "They", "It"], correct: 2 },
+                { question: "_____ is my brother.", options: ["He", "We", "They", "You"], correct: 0 },
+                { question: "_____ are students.", options: ["He", "They", "She", "It"], correct: 1 },
+                { question: "_____ can help you.", options: ["I", "She", "It", "We"], correct: 0 }
+            ],
+            article: [
+                { question: "I saw ___ apple.", options: ["a", "an", "the"], correct: 1 },
+                { question: "She has ___ cat.", options: ["a", "an", "the"], correct: 0 },
+                { question: "___ sun is bright.", options: ["A", "An", "The"], correct: 2 },
+                { question: "He ate ___ orange.", options: ["a", "an", "the"], correct: 1 },
+                { question: "___ book is on the table.", options: ["A", "An", "The"], correct: 2 },
+                { question: "I need ___ pen.", options: ["a", "an", "the"], correct: 0 },
+                { question: "___ water is cold.", options: ["A", "An", "The"], correct: 2 }
+            ],
+            adjective: [
+                { question: "Put these adjectives in correct order: red / big / ball", options: ["big red ball", "red big ball", "ball big red"], correct: 0 },
+                { question: "Choose correct order: old / beautiful / house", options: ["beautiful old house", "old beautiful house", "house old beautiful"], correct: 0 },
+                { question: "wooden / small / table", options: ["small wooden table", "wooden small table", "table small wooden"], correct: 0 },
+                { question: "French / delicious / cake", options: ["delicious French cake", "French delicious cake", "cake delicious French"], correct: 0 },
+                { question: "blue / round / plate", options: ["round blue plate", "blue round plate", "plate blue round"], correct: 0 },
+                { question: "tall / young / man", options: ["young tall man", "tall young man", "man tall young"], correct: 1 },
+                { question: "leather / black / Italian / shoes", options: ["black Italian leather shoes", "Italian black leather shoes", "leather black Italian shoes"], correct: 0 }
+            ],
+            demonstrative: [
+                { question: "___ book is mine. (near)", options: ["That", "Those", "This", "These"], correct: 2 },
+                { question: "___ apples are fresh. (near)", options: ["This", "That", "These", "Those"], correct: 2 },
+                { question: "___ car is fast. (far)", options: ["This", "These", "That", "Those"], correct: 2 },
+                { question: "___ students are smart. (far)", options: ["This", "These", "That", "Those"], correct: 3 },
+                { question: "Give me ___ pen. (near)", options: ["that", "those", "this", "these"], correct: 2 },
+                { question: "Look at ___ birds! (far)", options: ["this", "these", "that", "those"], correct: 3 },
+                { question: "___ computer is new. (near)", options: ["That", "Those", "This", "These"], correct: 2 }
+            ],
+            noun: [
+                { question: "How much ___ do you want? (water)", options: ["waters", "water", "waterss"], correct: 1 },
+                { question: "I have two ___ . (cat)", options: ["cat", "cats", "catss"], correct: 1 },
+                { question: "Some ___ is on the table. (sugar)", options: ["sugars", "sugar", "sugars"], correct: 1 },
+                { question: "Three ___ are in the room. (chair)", options: ["chairs", "chair", "chairss"], correct: 0 },
+                { question: "I need some ___ . (advice)", options: ["advices", "advice", "advices"], correct: 1 },
+                { question: "We bought new ___ . (furniture)", options: ["furnitures", "furniture", "furnitures"], correct: 1 },
+                { question: "Two ___ fell from the tree. (apple)", options: ["apple", "apples", "apples"], correct: 1 }
+            ]
+        };
+
+        const comparatives = [
+            { question: "tall → taller than → _____ (superlative)", answer: "tallest" },
+            { question: "big → bigger than → _____ (superlative)", answer: "biggest" },
+            { question: "good → better than → _____ (superlative)", answer: "best" },
+            { question: "bad → worse than → _____ (superlative)", answer: "worst" },
+            { question: "far → farther than → _____ (superlative)", answer: "farthest" },
+            { question: "happy → happier than → _____ (superlative)", answer: "happiest" },
+            { question: "expensive → more expensive than → _____ (superlative)", answer: "most expensive" }
+        ];
+
+        // Quiz State
+        let currentQuiz = {};
+        let currentQuestionIndex = {};
+        let scores = {};
+        let comparativeIndex = 0;
+        let comparativeScore = 0;
+
+        // Initialize quizzes
+        function initQuizzes() {
+            ['verb', 'pronoun', 'article', 'adjective', 'demonstrative', 'noun'].forEach(type => {
+                currentQuestionIndex[type] = 0;
+                scores[type] = 0;
+            });
+        }
+
+        // Render quiz question
+        function renderQuestion(type, index) {
+            const quizDiv = document.getElementById(type + '-quiz');
+            const quiz = quizzes[type][index];
+            
+            let html = `
+                <div class="question">
+                    <div class="question-text">${index + 1}. ${quiz.question}</div>
+            `;
+            
+            if (type === 'comparative') {
+                html += `
+                    <input type="text" class="input-answer" id="${type}-answer" placeholder="Type the correct form...">
+                    <div id="${type}-feedback" class="feedback"></div>
+                `;
+            } else {
+                quiz.options.forEach((option, i) => {
+                    html += `<div class="option" onclick="selectOption('${type}', ${i})">${option}</div>`;
+                });
+                html += `<div id="${type}-feedback" class="feedback"></div>`;
+            }
+            
+            html += '</div>';
+            quizDiv.innerHTML = html;
+        }
+
+        // Select option (multiple choice)
+        function selectOption(type, selectedIndex) {
+            const quiz = quizzes[type][currentQuestionIndex[type]];
+            const options = document.querySelectorAll(`#${type}-quiz .option`);
+            const feedback = document.getElementById(type + '-feedback');
+            
+            options.forEach((option, i) => {
+                if (i === quiz.correct) {
+                    option.classList.add('correct');
+                } else if (i === selectedIndex) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedIndex === quiz.correct) {
+                scores[type]++;
+                feedback.textContent = '🎉 Correct! Great job!';
+                feedback.className = 'feedback success';
+            } else {
+                feedback.textContent = `❌ Wrong! Correct answer: ${quiz.options[quiz.correct]}`;
+                feedback.className = 'feedback error';
+            }
+            feedback.style.display = 'block';
+        }
+
+        // Next question
+        function nextQuestion(type) {
+            const index = currentQuestionIndex[type];
+            if (index < quizzes[type].length - 1) {
+                currentQuestionIndex[type]++;
+                renderQuestion(type, currentQuestionIndex[type]);
+            } else {
+                                document.querySelector(`#${type}-quiz + .quiz-controls .btn-primary`).style.display = 'none';
+                document.querySelector(`#${type}-quiz + .quiz-controls .btn-secondary`).style.display = 'inline-block';
+            }
+        }
+
+        // Show score
+        function showScore(type) {
+            const scoreDiv = document.getElementById(type + '-score');
+            const percentage = Math.round((scores[type] / quizzes[type].length) * 100);
+            let message = '';
+            
+            if (percentage >= 90) message = '🌟 Excellent! You\'re a grammar master!';
+            else if (percentage >= 70) message = '🎉 Great job! Keep practicing!';
+            else if (percentage >= 50) message = '👍 Good work! Review the lessons!';
+            else message = '📚 Keep studying! You can do better!';
+            
+            scoreDiv.innerHTML = `${message}<br>${scores[type]}/${quizzes[type].length} (${percentage}%)`;
+            scoreDiv.style.display = 'block';
+        }
+
+        // Reset quiz
+        function resetQuiz(type) {
+            currentQuestionIndex[type] = 0;
+            scores[type] = 0;
+            renderQuestion(type, 0);
+            document.querySelector(`#${type}-quiz + .quiz-controls .btn-primary`).style.display = 'inline-block';
+            document.querySelector(`#${type}-quiz + .quiz-controls .btn-secondary`).style.display = 'none';
+            document.getElementById(type + '-score').style.display = 'none';
+            comparativeIndex = 0;
+            comparativeScore = 0;
+        }
+
+        // Comparative quiz functions
+        function renderComparativeQuestion(index) {
+            const quizDiv = document.getElementById('comparative-quiz');
+            const comp = comparatives[index];
+            
+            quizDiv.innerHTML = `
+                <div class="question">
+                    <div class="question-text">${index + 1}. ${comp.question}</div>
+                    <input type="text" class="input-answer" id="comparative-answer" placeholder="Type the correct form...">
+                    <div id="comparative-feedback" class="feedback"></div>
+                </div>
+            `;
+        }
+
+        function nextComparativeQuestion(next = false) {
+            const answer = document.getElementById('comparative-answer')?.value?.trim().toLowerCase();
+            const feedback = document.getElementById('comparative-feedback');
+            const checkBtn = document.querySelector('#comparatives .btn-primary');
+            const nextBtn = document.querySelector('#comparatives .btn-secondary:nth-of-type(1)');
+            const scoreBtn = document.querySelector('#comparatives .btn-secondary:nth-of-type(2)');
+
+            if (!next && answer) {
+                const correctAnswer = comparatives[comparativeIndex].answer.toLowerCase();
+                
+                if (answer === correctAnswer) {
+                    comparativeScore++;
+                    feedback.textContent = '🎉 Correct! Perfect!';
+                    feedback.className = 'feedback success';
+                } else {
+                    feedback.textContent = `❌ Wrong! Correct answer: ${comparatives[comparativeIndex].answer}`;
+                    feedback.className = 'feedback error';
+                }
+                feedback.style.display = 'block';
+                checkBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+            } else {
+                if (comparativeIndex < comparatives.length - 1) {
+                    comparativeIndex++;
+                    renderComparativeQuestion(comparativeIndex);
+                    checkBtn.style.display = 'inline-block';
+                    nextBtn.style.display = 'none';
+                    scoreBtn.style.display = 'none';
+                    document.getElementById('comparative-answer').value = '';
+                    document.getElementById('comparative-feedback').style.display = 'none';
+                } else {
+                    showComparativeScore();
+                }
+            }
+        }
+
+        function showComparativeScore() {
+            const scoreDiv = document.getElementById('comparative-score');
+            const percentage = Math.round((comparativeScore / comparatives.length) * 100);
+            let message = '';
+            
+            if (percentage >= 90) message = '🌟 Excellent! You master comparisons!';
+            else if (percentage >= 70) message = '🎉 Great job with comparatives!';
+            else if (percentage >= 50) message = '👍 Good effort! Practice more!';
+            else message = '📚 Keep studying comparatives!';
+            
+            scoreDiv.innerHTML = `${message}<br>${comparativeScore}/${comparatives.length} (${percentage}%)`;
+            scoreDiv.style.display = 'block';
+        }
+
+        // Initialize
+        initQuizzes();
+
+        // Load first question for each quiz
+        ['verb', 'pronoun', 'article', 'adjective', 'demonstrative', 'noun'].forEach(type => {
+            renderQuestion(type, 0);
+        });
+        renderComparativeQuestion(0);
+
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('animated');
+                }
+            });
+        });
+
+        // Smooth scrolling for CTA
+        document.querySelector('.cta-button').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.nav-tab[data-tab="verb-to-be"]').click();
+        });
+    </script>
+</body>
+</html>
